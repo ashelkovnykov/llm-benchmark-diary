@@ -147,7 +147,7 @@ The following prompt was used for all of the models. It took ~35 minutes to writ
 ### Qwen 4 Max
 
 **Release Date:** November 16, 2026 \
-**Time:** 1m 39s ~2m fixing bug \
+**Time:** 1m 39s + ~2m fixing bug \
 **Cost:** 8 credits \
 **App Quality:** 8/10 \
 **Code Quality:** 14/20
@@ -170,6 +170,34 @@ The following prompt was used for all of the models. It took ~35 minutes to writ
     - No unit tests
     - Unnecessary parameterization in Makefile
     - Bug in the code prevents new DBs from being initialized with seed data
+
+## Amazon
+
+### Ergo 1.0
+
+**Release Date:** December 1, 2026 \
+**Time:** 3m 58s \
+**Cost:** 12 credits \
+**App Quality:** 9/10 \
+**Code Quality:** 15.5/20
+
+**Notes:**
+
+- Pros:
+    - Manages view using internal state machine
+    - Only fetches the contents of `./db/` on boot, before navigating to the DB selection screen, and during new DB creation
+    - Only fetches DB records on DB load
+    - Embeds schema into code
+    - Uses a constant for the `.db` extension
+    - Initializes `./db/` directory before reading from / writing to it
+    - Uses a simple ASCII range scan for DB name validation
+    - Uses `strings.Builder` for rendering
+    - Compiles without error
+- Cons:
+    - Doesn't return DB records using a custom struct; renders them directly to `string`
+    - Identical dummy records for each DB
+    - No unit tests
+    - Doesn't keep persistent connection to DB open
 
 ## Anthropic
 
