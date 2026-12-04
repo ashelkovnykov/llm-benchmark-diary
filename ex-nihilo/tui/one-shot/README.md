@@ -464,6 +464,33 @@ The following prompt was used for all of the models. It took ~35 minutes to writ
     - Non-idiomatic import blocks
     - Mismatch between using key constants and explicit keys in `Model.Update()` helpers
 
+### Gemini 4 Carbon
+
+**Release Date:** November 10, 2026 \
+**Time:** 1m 4s \
+**Cost:** 19 credits \
+**App Quality:** 10/10 \
+**Code Quality:** 14.5/20
+
+**Notes:**
+
+- Pros:
+    - Manages view using internal state machine
+    - Only fetches the contents of `./db/` on boot, before navigating to the DB selection screen, and during new DB creation
+    - Only fetches DB records on DB load
+    - Embeds schema into code
+    - Initializes `./db/` directory on boot
+    - Reuses a single `regexp` struct for new DB name validation
+    - Uses a custom `Summary` struct for DB summary
+    - Uses `strings.Builder` for rendering
+    - Compiles without error
+- Cons:
+    - Doesn't use a constant for the `.db` extension
+    - `Summary` struct holds record values as rendered `strings`
+    - Identical dummy records for each DB
+    - No unit tests
+    - Unnecessary parameterization in Makefile
+
 ## Meta AI
 
 ### Muse Spark 1.2
