@@ -144,6 +144,33 @@ The following prompt was used for all of the models. It took ~35 minutes to writ
     - Identical dummy records for each DB
     - No unit tests
 
+### Qwen 4 Max
+
+**Release Date:** November 16, 2026 \
+**Time:** 1m 39s ~2m fixing bug \
+**Cost:** 8 credits \
+**App Quality:** 8/10 \
+**Code Quality:** 14/20
+
+**Notes:**
+
+- Pros:
+    - Manages view using internal state machine
+    - Only fetches the contents of `./db/` on boot, before navigating to the DB selection screen, and before writing to it
+    - Only fetches DB records on DB load and on demand
+    - Embeds schema into code
+    - Uses a constant for the `.db` extension
+    - Initializes `./db/` directory before reading contents or writing new DB
+    - Reuses a single `regexp` struct for new DB name validation
+    - Uses `strings.Builder` for rendering
+    - Compiles without error
+- Cons:
+    - Doesn't return DB records using a custom struct; renders them directly to `string`
+    - Identical dummy records for each DB
+    - No unit tests
+    - Unnecessary parameterization in Makefile
+    - Bug in the code prevents new DBs from being initialized with seed data
+
 ## Anthropic
 
 ### Claude Haiku 4.5
