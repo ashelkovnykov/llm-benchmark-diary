@@ -47,6 +47,7 @@ This experiment tasks the LLM with creating a simple TUI for browsing the conten
 | MiMo V2.6 Flash     | ~36m        |  3m 19s      | 39m 19s    |   3  |  9 / 10     | 13   / 20    |
 | MiMo V2.6 Pro       | ~36m        |  7m 58s      | 43m 58s    |   9  |  9 / 10     | 13   / 20    |
 | GLM 5.3 Flash       |  35m        |     11s      | 35m 11s    |   1  |  8 / 10     | 13   / 20    |
+| GLM 5.4             | ~36m        |     13s      | 36m 13s    |   3  |  9 / 10     | 13   / 20    |
 
 ## Notes
 

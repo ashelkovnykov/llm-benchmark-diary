@@ -1161,3 +1161,31 @@ The following prompt was used for all of the models. It took ~35 minutes to writ
     - Doesn't use a `strings.Builder` for rendering
     - Identical dummy records for each DB
     - No unit tests
+
+### GLM 5.4
+
+**Release Date:** December 2, 2026 \
+**Time:** 13s + ~1m to fix bugs \
+**Cost:** 3 credits \
+**App Quality:** 9/10 \
+**Code Quality:** 13/20
+
+**Notes:**
+
+- Pros:
+    - Manages view using internal state machine
+    - Only fetches the contents of `./db/` on boot and before navigating to the DB selection screen
+    - Only fetches DB records on DB load
+    - Embeds schema into code
+    - Initializes `./db/` directory before reading from it
+    - Uses a simple ASCII range scan for DB name validation
+    - Uses `strings.Builder` for rendering
+- Cons:
+    - Embeds schema as `embed.FS` instead of `[]byte` / `string`
+    - Doesn't use a constant for the `.db` extension
+    - Doesn't return DB records using a custom struct; renders them directly to `string`
+    - Identical dummy records for each DB
+    - No unit tests
+    - Compile errors:
+        - `go.mod` missing imports for `lipgloss` and `bubbles` libraries
+        - `textinput` uses wrong import path
